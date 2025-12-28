@@ -1,0 +1,34 @@
+server:
+  port: 8082
+spring:
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/PocketJ
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      #      password: "??Redis??" # ???????????
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+      timeout: 2000ms
+      database: 1
+
+message:
+  exchange:
+    name: chat_exchange    # RabbitMQ 中配置的交换机名称
+  routing:
+    key: chat_message      # 绑定到交换机的路由键
+
+#websocket:
+#  port: 8081
+#  path: /ws
+
+pj:
+  jwt:
+    user-secret-key: 8A2cA1++DXz76BlwzT87eNIw4+yF5X/mOPVZfx+BQzc=
+    user-token-name: token
+    #    user-ttl: 7200000
+    user-ttl: 7200000000000000000

@@ -1,0 +1,54 @@
+spring.application.name: Interaction
+server:
+  port: 9000
+  address: 0.0.0.0
+spring:
+  data:
+    mongodb:
+      uri: 
+    redis:
+      host: 127.0.0.1
+      port: 6379
+#      password: ####
+      database: 0
+    elasticsearch:
+      rest:
+        uris: http://localhost:9200
+
+
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/pj
+    username: ###
+    password: ###
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  mybatis:
+    mapper-locations: classpath:mapper/*.xml
+    type-aliases-package: com.pocketj.interaction.model.auth
+    configuration:
+      #开启驼峰命名
+      map-underscore-to-camel-case: true
+  neo4j:
+    uri:
+    authentication:
+      password: ###
+      username: ###
+
+pj:
+  jwt:
+    ##文件存储服务配置
+#minio:
+#  endpoint: # #内网地址
+#  public: # #外网访问地址
+#  bucketName: pocketj
+#  imagePath: image
+#  filePath: file
+#  videoPath: video
+
+
+#rabbitmq:
+#    port: 5672
+#    userId: ##
+#    password: ##
+#    addresses: #
+#    virtual-host: #
